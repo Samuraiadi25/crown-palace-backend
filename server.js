@@ -2,11 +2,13 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const orderRoutes = require("./routes/orderRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/auth", authRoutes);
 app.use("/api", orderRoutes);
 
 mongoose.connect("mongodb+srv://SamuraiAdi:Aditya2511@cluster0.qt1vdvp.mongodb.net/?appName=Cluster0")

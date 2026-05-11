@@ -1,7 +1,14 @@
 const mongoose = require("mongoose");
 
 const orderSchema = new mongoose.Schema({
+  orderCode: {
+    type: String,
+    index: true
+  },
   user: String,
+  phone: String,
+  customerPhone: String,
+  customerName: String,
   items: Array,
   orderType: String,
 
@@ -22,7 +29,7 @@ const orderSchema = new mongoose.Schema({
     guests: Number
   },
 
-status: {
+  status: {
     type: String,
     default: "Pending"
   },
